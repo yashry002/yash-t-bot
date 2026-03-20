@@ -1,7 +1,6 @@
 import os
 import telebot
 import requests
-import random
 import datetime
 import base64
 from flask import Flask
@@ -108,30 +107,6 @@ yeh dono cheezein humein zindagi sikha jaati hain.
 Sab samay-samay ki baat hai.
 """
 
-# ================= MOTIVATION =================
-
-def get_motivation():
-
-    try:
-
-        url="https://api.quotable.io/quotes?tags=motivational|success"
-
-        data=requests.get(url).json()
-
-        q=random.choice(data["results"])
-
-        return f'🔥 Motivation:\n"{q["content"]}"\n— {q["author"]}'
-
-    except:
-
-        fallback=[
-        "Jeet unhi ko milti hai jo rukte nahi.",
-        "Strong ego nahi strong mindset chahiye.",
-        "Failure sirf temporary hota hai."
-        ]
-
-        return random.choice(fallback)
-
 # ================= WEB SEARCH =================
 
 def search_web(query):
@@ -212,7 +187,7 @@ def start(message):
 
     if user:
 
-        bot.send_message(message.chat.id,get_motivation())
+        bot.send_message(message.chat.id, "Welcome back!")
 
     else:
 
@@ -338,10 +313,6 @@ def chat(message):
             return
 
     gender=user["gender"]
-
-    if random.random()<0.25:
-
-        bot.send_message(message.chat.id,get_motivation())
 
     reply=ask_ai(uid,message.text,gender)
 
