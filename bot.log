@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/app/main.py", line 35, in <module>
+    bot = telebot.TeleBot(TOKEN)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/telebot/__init__.py", line 196, in __init__
+    util.validate_token(self.token)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/telebot/util.py", line 694, in validate_token
+    if any(char.isspace() for char in token):
+                                      ^^^^^
+TypeError: 'NoneType' object is not iterable
